@@ -38,7 +38,7 @@
       <tr>
         <td align="center"><b>Day 1</b></td>
         <td align="center"><code>2026-12-23</code></td>
-        <td align="center"><code>2026-12-23 23:53:00 UTC+7</code></td>
+        <td align="center"><code>2026-12-23 23:56:35 UTC+7</code></td>
         <td align="center">Every Day • <b>10:00 AM (UTC+7)</b></td>
         <td align="center"><b>∞ Infinity</b></td>
       </tr>
@@ -104,7 +104,7 @@
   "day": 1,
   "started_at": "2026-12-23",
   "last_updated_date": "2026-12-23",
-  "last_updated_at": "2026-12-23 23:53:00 UTC+7",
+  "last_updated_at": "2026-12-23 23:56:35 UTC+7",
   "timezone": "Asia/Jakarta",
   "schedule": "10:00 AM (UTC+7)",
   "target": "infinity"
