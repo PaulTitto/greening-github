@@ -38,7 +38,7 @@
       <tr>
         <td align="center"><b>Hari ke-1</b></td>
         <td align="center"><code>2026-12-23</code></td>
-        <td align="center"><code>2026-12-23 23:40:00 WIB</code></td>
+        <td align="center"><code>2026-12-23 23:50:38 WIB</code></td>
         <td align="center">Setiap Hari • <b>10:00 WIB</b></td>
         <td align="center"><b>∞ Infinity</b></td>
       </tr>
@@ -104,7 +104,7 @@
   "day": 1,
   "started_at": "2026-12-23",
   "last_updated_date": "2026-12-23",
-  "last_updated_at": "2026-12-23 23:40:00 WIB",
+  "last_updated_at": "2026-12-23 23:50:38 WIB",
   "timezone": "Asia/Jakarta",
   "schedule": "10:00 WIB",
   "target": "infinity"
