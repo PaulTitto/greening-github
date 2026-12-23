@@ -1,13 +1,13 @@
-name: 🌱 Daily Greening GitHub (10:00 WIB)
+name: 🌱 Daily Greening GitHub (10:00 AM UTC+7)
 
 on:
   schedule:
-    # 03:00 UTC = 10:00 Pagi WIB (UTC+7) setiap hari
+    # 03:00 UTC = 10:00 AM WIB (UTC+7) every day
     - cron: '0 3 * * *'
   workflow_dispatch:
     inputs:
       force_increment:
-        description: 'Paksa tambah +1 meskipun hari ini sudah update'
+        description: 'Force increment +1 even if already updated today'
         required: false
         default: false
         type: boolean
@@ -33,7 +33,7 @@ jobs:
 
       - name: Commit and push as repository owner
         env:
-          # Memakai noreply email resmi akun GitHub kamu agar commit dihitung sebagai kotak hijau di Contribution Graph!
+          # Use the repository owner's official GitHub noreply email so commits count on the personal Contribution Graph
           AUTHOR_NAME: ${{ vars.GIT_AUTHOR_NAME || github.actor }}
           AUTHOR_EMAIL: ${{ vars.GIT_AUTHOR_EMAIL || format('{0}+{1}@users.noreply.github.com', github.actor_id, github.actor) }}
         run: |
@@ -41,11 +41,11 @@ jobs:
           git config user.email "$AUTHOR_EMAIL"
           git add data.json assets/banner.svg README.md
           if git diff --cached --quiet; then
-            echo "Tidak ada perubahan untuk di-commit."
+            echo "No changes to commit."
             exit 0
           fi
           DAY=$(python3 -c "import json; print(json.load(open('data.json'))['day'])")
-          NOW_WIB=$(TZ=Asia/Jakarta date '+%Y-%m-%d %H:%M WIB')
-          git commit -m "🌱 Hari ke-${DAY}: Menghijaukan GitHub (${NOW_WIB})"
+          NOW_LOCAL=$(TZ=Asia/Jakarta date '+%Y-%m-%d %H:%M UTC+7')
+          git commit -m "🌱 Day ${DAY}: Greening GitHub (${NOW_LOCAL})"
           git pull --rebase origin "${{ github.ref_name }}"
           git push origin "HEAD:${{ github.ref_name }}"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Daily Greening GitHub Updater
-Increments day counter (1 -> infinity) in data.json every day at 10:00 WIB,
+Increments the day counter (1 -> infinity) in data.json every day at 10:00 AM (UTC+7),
 and regenerates assets/banner.svg and README.md.
 """
 
@@ -17,20 +17,20 @@ DATA_PATH = ROOT_DIR / "data.json"
 BANNER_PATH = ROOT_DIR / "assets" / "banner.svg"
 README_PATH = ROOT_DIR / "README.md"
 
-WIB = timezone(timedelta(hours=7), name="WIB")
+TZ_UTC7 = timezone(timedelta(hours=7), name="UTC+7")
 SHADES = ["#0e4429", "#006d32", "#26a641", "#39d353"]
 MILESTONES = [
-    (7, "🌱 Seminggu Konsisten", "7 Hari"),
-    (30, "🌿 Sebulan Hijau", "30 Hari"),
-    (100, "🌳 Seratus Hari!", "100 Hari"),
-    (365, "🌲 Setahun Penuh!", "365 Hari"),
-    (1000, "👑 Legend Seribu Hari", "1.000 Hari"),
+    (7, "🌱 One-Week Streak", "7 Days"),
+    (30, "🌿 One-Month Green", "30 Days"),
+    (100, "🌳 Triple-Digit Club", "100 Days"),
+    (365, "🌲 Full Year of Green", "365 Days"),
+    (1000, "👑 Thousand-Day Legend", "1,000 Days"),
 ]
 
 
-def format_id_int(value: int) -> str:
-    """Format integer with Indonesian thousand separator (dot)."""
-    return f"{value:,}".replace(",", ".")
+def format_int(value: int) -> str:
+    """Format integer with standard English comma thousand separator."""
+    return f"{value:,}"
 
 
 def build_progress_bar(current: int, target: int, length: int = 10) -> str:
@@ -41,16 +41,16 @@ def build_progress_bar(current: int, target: int, length: int = 10) -> str:
 
 
 def generate_svg(day: int, started_at: str, updated_short: str) -> str:
-    day_fmt = format_id_int(day)
-    hero_text = f"HARI KE-{day_fmt}"
-    if len(hero_text) <= 11:
-        hero_size = 52
+    day_fmt = format_int(day)
+    hero_text = f"DAY {day_fmt}"
+    if len(hero_text) <= 10:
+        hero_size = 54
     elif len(hero_text) <= 14:
-        hero_size = 44
+        hero_size = 46
     elif len(hero_text) <= 18:
-        hero_size = 36
+        hero_size = 38
     else:
-        hero_size = 28
+        hero_size = 30
 
     total_cells = 14 * 7  # 98 cells
     active_idx = (day - 1) % total_cells
@@ -80,7 +80,7 @@ def generate_svg(day: int, started_at: str, updated_short: str) -> str:
                 )
 
     cells_block = "\n".join(cells_svg)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" width="840" height="310" role="img" aria-label="Hari ke-{day_fmt} dalam menghijaukan GitHub">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" width="840" height="310" role="img" aria-label="Day {day_fmt} of greening my GitHub">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0d1117" />
@@ -127,27 +127,27 @@ def generate_svg(day: int, started_at: str, updated_short: str) -> str:
   <rect x="2" y="2" width="836" height="306" rx="18" fill="url(#glowGrad)" />
 
   <!-- Status Pill -->
-  <rect x="42" y="34" width="252" height="28" rx="14" fill="#12261e" stroke="#238636" stroke-width="1" />
+  <rect x="42" y="34" width="276" height="28" rx="14" fill="#12261e" stroke="#238636" stroke-width="1" />
   <circle cx="58" cy="48" r="4.5" fill="#3fb950" class="live-dot" />
-  <text x="72" y="52" class="mono" font-size="11.5" font-weight="700" fill="#56d364" letter-spacing="0.6">AUTO-GREENING • 10:00 WIB</text>
+  <text x="72" y="52" class="mono" font-size="11" font-weight="700" fill="#56d364" letter-spacing="0.5">AUTO-GREENING • 10:00 AM (UTC+7)</text>
 
   <!-- Hero Counter -->
-  <text x="42" y="98" class="sans" font-size="13.5" font-weight="600" fill="#8b949e" letter-spacing="2">HARI INI SUDAH</text>
+  <text x="42" y="98" class="sans" font-size="13.5" font-weight="600" fill="#8b949e" letter-spacing="2">CURRENTLY ON</text>
   <text x="42" y="160" class="sans" font-size="{hero_size}" font-weight="800" fill="url(#heroGrad)">{hero_text}</text>
-  <text x="42" y="196" class="sans" font-size="19.5" font-weight="500" fill="#e6edf3">dalam menghijaukan GitHub 🌱</text>
+  <text x="42" y="196" class="sans" font-size="19.5" font-weight="500" fill="#e6edf3">of greening my GitHub 🌱</text>
 
   <!-- Divider -->
   <line x1="42" y1="226" x2="468" y2="226" stroke="#21262d" stroke-width="1" />
 
   <!-- Footer Metadata -->
-  <text x="42" y="250" class="sans" font-size="10.5" font-weight="600" fill="#8b949e" letter-spacing="1">MULAI SEJAK</text>
-  <text x="42" y="271" class="mono" font-size="13" font-weight="700" fill="#c9d1d9">{started_at}</text>
+  <text x="42" y="250" class="sans" font-size="10.5" font-weight="600" fill="#8b949e" letter-spacing="1">STARTED ON</text>
+  <text x="42" y="271" class="mono" font-size="12.5" font-weight="700" fill="#c9d1d9">{started_at}</text>
 
-  <text x="178" y="250" class="sans" font-size="10.5" font-weight="600" fill="#8b949e" letter-spacing="1">UPDATE TERAKHIR</text>
-  <text x="178" y="271" class="mono" font-size="13" font-weight="700" fill="#c9d1d9">{updated_short}</text>
+  <text x="172" y="250" class="sans" font-size="10.5" font-weight="600" fill="#8b949e" letter-spacing="1">LAST UPDATED</text>
+  <text x="172" y="271" class="mono" font-size="12.5" font-weight="700" fill="#c9d1d9">{updated_short}</text>
 
-  <text x="368" y="250" class="sans" font-size="10.5" font-weight="600" fill="#8b949e" letter-spacing="1">TARGET</text>
-  <text x="368" y="271" class="mono" font-size="13" font-weight="700" fill="#56d364">∞ INFINITY</text>
+  <text x="376" y="250" class="sans" font-size="10.5" font-weight="600" fill="#8b949e" letter-spacing="1">TARGET</text>
+  <text x="376" y="271" class="mono" font-size="12.5" font-weight="700" fill="#56d364">∞ INFINITY</text>
 
   <!-- Right Contribution Grid Panel -->
   <rect x="500" y="34" width="302" height="242" rx="14" fill="#090d13" stroke="#21262d" stroke-width="1" />
@@ -174,7 +174,8 @@ def generate_svg(day: int, started_at: str, updated_short: str) -> str:
 
 def generate_readme(data: dict) -> str:
     day = int(data["day"])
-    day_fmt = format_id_int(day)
+    day_fmt = format_int(day)
+    day_badge = day_fmt.replace(",", "%2C")
     started_at = data["started_at"]
     last_updated_at = data["last_updated_at"]
     json_preview = json.dumps(data, indent=2, ensure_ascii=False)
@@ -183,7 +184,7 @@ def generate_readme(data: dict) -> str:
     for target, title, target_label in MILESTONES:
         bar = build_progress_bar(day, target)
         if day >= target:
-            status_html = "<b>✅ Tercapai!</b>"
+            status_html = "<b>✅ Unlocked!</b>"
         else:
             pct = min(99, int((day / target) * 100))
             status_html = f"<code>{day_fmt} / {target_label}</code> ({pct}%)"
@@ -199,21 +200,21 @@ def generate_readme(data: dict) -> str:
 
     return f"""<div align="center">
 
-  <img src="./assets/banner.svg" alt="Hari ke-{day_fmt} dalam menghijaukan GitHub" width="100%" />
+  <img src="./assets/banner.svg" alt="Day {day_fmt} of greening my GitHub" width="100%" />
 
   <br />
   <br />
 
   <p>
-    <img src="https://img.shields.io/badge/Streak-Hari%20ke--{day_fmt}-2ea043?style=for-the-badge&logo=github&logoColor=white" alt="Streak Hari ke-{day_fmt}" />
-    <img src="https://img.shields.io/badge/Jadwal-10%3A00%20WIB-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white" alt="Jadwal 10:00 WIB" />
+    <img src="https://img.shields.io/badge/Streak-Day%20{day_badge}-2ea043?style=for-the-badge&logo=github&logoColor=white" alt="Streak Day {day_fmt}" />
+    <img src="https://img.shields.io/badge/Schedule-10%3A00%20AM%20(UTC%2B7)-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white" alt="Schedule 10:00 AM UTC+7" />
     <img src="https://img.shields.io/badge/Target-%E2%88%9E%20Infinity-8957e5?style=for-the-badge" alt="Target Infinity" />
   </p>
 
-  <h2>🌱 Hari ini sudah <kbd>Hari ke-{day_fmt}</kbd> dalam menghijaukan GitHub!</h2>
+  <h2>🌱 Today is <kbd>Day {day_fmt}</kbd> of greening my GitHub!</h2>
 
   <p>
-    <i>"Konsisten menghijaukan contribution graph satu hari demi satu hari — otomatis setiap jam 10:00 pagi WIB sampai infinity."</i>
+    <i>"Turning the contribution graph green one day at a time — automated daily at 10:00 AM (UTC+7) to infinity."</i>
   </p>
 
 </div>
@@ -221,24 +222,24 @@ def generate_readme(data: dict) -> str:
 <hr />
 
 <div align="center">
-  <h3>📊 Statistik Menghijaukan GitHub</h3>
+  <h3>📊 Greening Stats</h3>
 
   <table>
     <thead>
       <tr>
-        <th align="center">🔥 Hari Ke</th>
-        <th align="center">📅 Mulai Sejak</th>
-        <th align="center">🕙 Update Terakhir</th>
-        <th align="center">⏰ Jadwal Otomatis</th>
+        <th align="center">🔥 Current Streak</th>
+        <th align="center">📅 Started On</th>
+        <th align="center">🕙 Last Updated</th>
+        <th align="center">⏰ Daily Schedule</th>
         <th align="center">♾️ Target</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td align="center"><b>Hari ke-{day_fmt}</b></td>
+        <td align="center"><b>Day {day_fmt}</b></td>
         <td align="center"><code>{started_at}</code></td>
         <td align="center"><code>{last_updated_at}</code></td>
-        <td align="center">Setiap Hari • <b>10:00 WIB</b></td>
+        <td align="center">Every Day • <b>10:00 AM (UTC+7)</b></td>
         <td align="center"><b>∞ Infinity</b></td>
       </tr>
     </tbody>
@@ -246,7 +247,7 @@ def generate_readme(data: dict) -> str:
 </div>
 
 <div align="center">
-  <h3>🏆 Milestone Perjalanan</h3>
+  <h3>🏆 Streak Milestones</h3>
 
   <table>
     <thead>
@@ -266,7 +267,7 @@ def generate_readme(data: dict) -> str:
 <hr />
 
 <details open>
-  <summary><b>📦 Live Data JSON (<a href="./data.json"><code>data.json</code></a>)</b></summary>
+  <summary><b>📦 Live JSON State (<a href="./data.json"><code>data.json</code></a>)</b></summary>
   <br />
 
 ```json
@@ -276,16 +277,16 @@ def generate_readme(data: dict) -> str:
 </details>
 
 <div align="center">
-  <sub>🤖 Diupdate otomatis oleh <a href="./.github/workflows/greening.yml">GitHub Actions</a> setiap pukul 10:00 WIB</sub>
+  <sub>🤖 Automatically updated by <a href="./.github/workflows/greening.yml">GitHub Actions</a> every day at 10:00 AM (UTC+7)</sub>
 </div>
 """
 
 
 def main() -> None:
-    now_wib = datetime.now(WIB)
-    today_str = now_wib.strftime("%Y-%m-%d")
-    timestamp_full = now_wib.strftime("%Y-%m-%d %H:%M:%S WIB")
-    timestamp_short = now_wib.strftime("%Y-%m-%d %H:%M WIB")
+    now_local = datetime.now(TZ_UTC7)
+    today_str = now_local.strftime("%Y-%m-%d")
+    timestamp_full = now_local.strftime("%Y-%m-%d %H:%M:%S UTC+7")
+    timestamp_short = now_local.strftime("%Y-%m-%d %H:%M UTC+7")
 
     force_increment = os.environ.get("FORCE_INCREMENT", "false").lower() == "true"
 
@@ -309,7 +310,7 @@ def main() -> None:
         "last_updated_date": last_updated_date,
         "last_updated_at": timestamp_full,
         "timezone": "Asia/Jakarta",
-        "schedule": "10:00 WIB",
+        "schedule": "10:00 AM (UTC+7)",
         "target": "infinity",
     }
 
