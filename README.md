@@ -1,17 +1,17 @@
 <div align="center">
 
-  <img src="./assets/banner.svg" alt="Day 2 of greening my GitHub" width="100%" />
+  <img src="./assets/banner.svg" alt="Day 3 of greening my GitHub" width="100%" />
 
   <br />
   <br />
 
   <p>
-    <img src="https://img.shields.io/badge/Streak-Day%202-2ea043?style=for-the-badge&logo=github&logoColor=white" alt="Streak Day 2" />
+    <img src="https://img.shields.io/badge/Streak-Day%203-2ea043?style=for-the-badge&logo=github&logoColor=white" alt="Streak Day 3" />
     <img src="https://img.shields.io/badge/Schedule-10%3A00%20AM%20(UTC%2B7)-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white" alt="Schedule 10:00 AM UTC+7" />
     <img src="https://img.shields.io/badge/Target-%E2%88%9E%20Infinity-8957e5?style=for-the-badge" alt="Target Infinity" />
   </p>
 
-  <h2>🌱 Today is <kbd>Day 2</kbd> of greening my GitHub!</h2>
+  <h2>🌱 Today is <kbd>Day 3</kbd> of greening my GitHub!</h2>
 
   <p>
     <i>"Turning the contribution graph green one day at a time — automated daily at 10:00 AM (UTC+7) to infinity."</i>
@@ -36,9 +36,9 @@
     </thead>
     <tbody>
       <tr>
-        <td align="center"><b>Day 2</b></td>
+        <td align="center"><b>Day 3</b></td>
         <td align="center"><code>2026-12-23</code></td>
-        <td align="center"><code>2026-12-24 10:01:55 UTC+7</code></td>
+        <td align="center"><code>2026-12-25 10:02:02 UTC+7</code></td>
         <td align="center">Every Day • <b>10:00 AM (UTC+7)</b></td>
         <td align="center"><b>∞ Infinity</b></td>
       </tr>
@@ -62,32 +62,32 @@
     <tr>
       <td><b>🌱 One-Week Streak</b></td>
       <td align="center"><code>7 Days</code></td>
-      <td align="center">🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜</td>
-      <td align="center"><code>2 / 7 Days</code> (28%)</td>
+      <td align="center">🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜</td>
+      <td align="center"><code>3 / 7 Days</code> (42%)</td>
     </tr>
     <tr>
       <td><b>🌿 One-Month Green</b></td>
       <td align="center"><code>30 Days</code></td>
       <td align="center">🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜</td>
-      <td align="center"><code>2 / 30 Days</code> (6%)</td>
+      <td align="center"><code>3 / 30 Days</code> (10%)</td>
     </tr>
     <tr>
       <td><b>🌳 Triple-Digit Club</b></td>
       <td align="center"><code>100 Days</code></td>
       <td align="center">🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜</td>
-      <td align="center"><code>2 / 100 Days</code> (2%)</td>
+      <td align="center"><code>3 / 100 Days</code> (3%)</td>
     </tr>
     <tr>
       <td><b>🌲 Full Year of Green</b></td>
       <td align="center"><code>365 Days</code></td>
       <td align="center">🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜</td>
-      <td align="center"><code>2 / 365 Days</code> (0%)</td>
+      <td align="center"><code>3 / 365 Days</code> (0%)</td>
     </tr>
     <tr>
       <td><b>👑 Thousand-Day Legend</b></td>
       <td align="center"><code>1,000 Days</code></td>
       <td align="center">🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜</td>
-      <td align="center"><code>2 / 1,000 Days</code> (0%)</td>
+      <td align="center"><code>3 / 1,000 Days</code> (0%)</td>
     </tr>
     </tbody>
   </table>
@@ -101,10 +101,10 @@
 
 ```json
 {
-  "day": 2,
+  "day": 3,
   "started_at": "2026-12-23",
-  "last_updated_date": "2026-12-24",
-  "last_updated_at": "2026-12-24 10:01:55 UTC+7",
+  "last_updated_date": "2026-12-25",
+  "last_updated_at": "2026-12-25 10:02:02 UTC+7",
   "timezone": "Asia/Jakarta",
   "schedule": "10:00 AM (UTC+7)",
   "target": "infinity"
